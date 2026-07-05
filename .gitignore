@@ -1,0 +1,3 @@
+__pycache__/
+*.pyc
+reports_archive/data/raw_html/

@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ヨシミムスビ｜医療・介護・福祉・地域事業のSNS・広報支援</title>
+<meta name="description" content="現場の価値を、採用・参加・相談につながる発信へ。医療・介護・福祉・地域事業のSNS・広報支援。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FDF9F3;
+  --bg-soft:#FBF3E8;
+  --bg-green:#F1F6EF;
+  --ink:#54504A;
+  --ink-strong:#443F3A;
+  --muted:#8A8378;
+  --coral:#E58C74;
+  --coral-deep:#D97757;
+  --coral-soft:#FBE9E2;
+  --sage:#8FAE94;
+  --sage-deep:#6E9377;
+  --sage-soft:#E8F0E9;
+  --sun:#F2C879;
+  --sun-soft:#FBF0DA;
+  --card:#FFFFFF;
+  --line:#F0E6D8;
+  --radius:22px;
+  --shadow:0 10px 30px rgba(120,90,60,.08);
+  --shadow-sm:0 4px 14px rgba(120,90,60,.07);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.9;
+  font-size:16px;
+  letter-spacing:.02em;
+}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+h1,h2,h3{color:var(--ink-strong);font-weight:700;line-height:1.5}
+
+/* ---- preview note ---- */
+.preview-note{
+  background:var(--sun-soft);
+  color:#8A6A2F;
+  font-size:.82rem;
+  text-align:center;
+  padding:10px 16px;
+}
+
+/* ---- header ---- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(253,249,243,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-in{
+  max-width:1080px;margin:0 auto;padding:14px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{display:flex;flex-direction:column;line-height:1.3}
+.brand b{font-weight:900;color:var(--ink-strong);letter-spacing:.08em}
+.brand span{font-size:.68rem;color:var(--muted);letter-spacing:.22em}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  border-radius:999px;font-weight:700;cursor:pointer;
+  transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{
+  background:linear-gradient(135deg,var(--coral) 0%,var(--coral-deep) 100%);
+  color:#fff;padding:.85em 2em;
+  box-shadow:0 8px 20px rgba(217,119,87,.28);
+}
+.btn-primary:hover{box-shadow:0 12px 26px rgba(217,119,87,.36)}
+.btn-ghost{
+  background:#fff;color:var(--sage-deep);
+  border:2px solid var(--sage);padding:.75em 1.8em;
+}
+.btn-ghost:hover{background:var(--sage-soft)}
+header .btn-primary{padding:.6em 1.5em;font-size:.9rem}
+
+/* ---- hero ---- */
+.hero{
+  position:relative;overflow:hidden;
+  padding:96px 0 130px;
+  background:linear-gradient(160deg,#FDF9F3 0%,#FBEFE4 55%,#F2F6EE 100%);
+}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;pointer-events:none}
+.blob-1{width:420px;height:420px;background:radial-gradient(circle,#FBDFD3 0%,transparent 70%);top:-120px;right:-80px}
+.blob-2{width:360px;height:360px;background:radial-gradient(circle,#DCEBDD 0%,transparent 70%);bottom:-140px;left:-100px}
+.blob-3{width:220px;height:220px;background:radial-gradient(circle,#FAECCB 0%,transparent 70%);top:40%;right:14%}
+.hero .wrap{position:relative;z-index:1}
+.hero-tag{
+  display:inline-block;background:#fff;border:1px solid var(--line);
+  color:var(--coral-deep);font-size:.85rem;font-weight:700;
+  border-radius:999px;padding:.35em 1.3em;margin-bottom:26px;
+  box-shadow:var(--shadow-sm);
+}
+.hero h1{
+  font-size:clamp(1.7rem,4.5vw,2.8rem);
+  font-weight:900;line-height:1.6;margin-bottom:24px;
+}
+.hero h1 .marker{
+  background:linear-gradient(transparent 62%,var(--sun-soft) 62%);
+  border-radius:4px;padding:0 .08em;
+}
+.hero p.lead{max-width:640px;color:var(--ink);margin-bottom:36px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:22px}
+.hero-note{font-size:.85rem;color:var(--muted)}
+.hero-note::before{content:"🌱 ";}
+
+/* ---- wave divider ---- */
+.wave{display:block;width:100%;height:70px;margin-top:-70px;position:relative;z-index:2}
+
+/* ---- flow (3 steps) ---- */
+.label{
+  display:flex;align-items:center;gap:.7em;
+  color:var(--sage-deep);font-size:.8rem;font-weight:700;letter-spacing:.24em;
+  margin-bottom:14px;
+}
+.label::before{content:"";width:26px;height:8px;border-radius:999px;background:var(--sage)}
+.sec-title{font-size:clamp(1.35rem,3vw,1.9rem);font-weight:900;margin-bottom:14px}
+.sec-lead{max-width:680px;margin-bottom:44px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.flow-card{
+  background:var(--card);border-radius:var(--radius);padding:34px 28px;
+  box-shadow:var(--shadow-sm);border:1px solid var(--line);
+  text-align:center;position:relative;
+}
+.flow-num{
+  width:52px;height:52px;margin:0 auto 16px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;color:#fff;font-size:1.05rem;
+  background:linear-gradient(135deg,var(--sage) 0%,var(--sage-deep) 100%);
+}
+.flow-card:nth-child(2) .flow-num{background:linear-gradient(135deg,var(--sun) 0%,#E0A94E 100%)}
+.flow-card:nth-child(3) .flow-num{background:linear-gradient(135deg,var(--coral) 0%,var(--coral-deep) 100%)}
+.flow-card h3{font-size:1.1rem;margin-bottom:10px}
+.flow-card p{font-size:.92rem;color:var(--muted)}
+.flow-media{
+  text-align:center;margin-top:40px;color:var(--muted);
+  font-size:.8rem;letter-spacing:.3em;font-weight:700;
+}
+
+/* ---- stats strip ---- */
+.stats{background:var(--bg-green)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.stat{
+  background:#fff;border-radius:var(--radius);padding:28px 22px;text-align:center;
+  border:1px solid #E3EDE4;box-shadow:var(--shadow-sm);
+}
+.stat b{display:block;color:var(--sage-deep);font-size:1.02rem;font-weight:900;margin-bottom:6px}
+.stat span{font-size:.86rem;color:var(--muted)}
+
+/* ---- issues ---- */
+.issues-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:36px 0}
+.issue{
+  background:#fff;border-radius:18px;padding:20px 22px;
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  display:flex;gap:14px;align-items:flex-start;font-size:.95rem;
+}
+.issue::before{
+  content:"💭";flex-shrink:0;
+  width:38px;height:38px;border-radius:50%;
+  background:var(--coral-soft);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.issues-close{
+  background:var(--sage-soft);border-radius:var(--radius);
+  padding:26px 30px;font-weight:700;color:var(--ink-strong);
+  border:1px dashed var(--sage);
+}
+
+/* ---- outcomes ---- */
+.outcomes{background:var(--bg-soft)}
+.outcome-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.outcome{
+  background:#fff;border-radius:var(--radius);padding:32px 30px;
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.outcome .chip{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--coral-soft);color:var(--coral-deep);
+  font-weight:900;font-size:.8rem;border-radius:999px;
+  padding:.25em 1.1em;margin-bottom:14px;letter-spacing:.1em;
+}
+.outcome h3{font-size:1.12rem;margin-bottom:8px}
+.outcome p{font-size:.93rem;color:var(--muted)}
+
+/* ---- works ---- */
+.works-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:22px}
+.work{
+  background:#fff;border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.work:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.work-head{
+  padding:14px 24px;font-size:.78rem;font-weight:700;letter-spacing:.08em;
+  color:var(--sage-deep);background:var(--sage-soft);
+}
+.work:nth-child(3n+2) .work-head{color:#B4832F;background:var(--sun-soft)}
+.work:nth-child(3n) .work-head{color:var(--coral-deep);background:var(--coral-soft)}
+.work-body{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.work h3{font-size:1.08rem}
+.work p{font-size:.92rem;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{
+  font-size:.75rem;color:var(--muted);background:var(--bg-soft);
+  border-radius:999px;padding:.2em 1em;border:1px solid var(--line);
+}
+.work-link{
+  margin-top:auto;align-self:flex-start;
+  color:var(--coral-deep);font-weight:700;font-size:.9rem;
+  border-bottom:2px dotted var(--coral);padding-bottom:2px;
+}
+.work-link:hover{opacity:.75}
+.works-note{
+  background:var(--sun-soft);border-radius:var(--radius);
+  padding:26px 30px;font-size:.9rem;color:#7A6238;
+  border:1px dashed var(--sun);
+}
+.works-note b{display:block;margin-bottom:6px;color:#6B5426}
+
+/* ---- why ---- */
+.why{background:var(--bg-green)}
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.why-card{
+  background:#fff;border-radius:var(--radius);padding:30px;
+  border:1px solid #E3EDE4;box-shadow:var(--shadow-sm);
+  display:flex;gap:18px;align-items:flex-start;
+}
+.why-icon{
+  flex-shrink:0;width:54px;height:54px;border-radius:18px;
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+  background:var(--sage-soft);
+}
+.why-card:nth-child(2) .why-icon{background:var(--sun-soft)}
+.why-card:nth-child(3) .why-icon{background:var(--coral-soft)}
+.why-card:nth-child(4) .why-icon{background:#EDEAF6}
+.why-card h3{font-size:1.08rem;margin-bottom:6px}
+.why-card small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.18em;margin-bottom:2px}
+.why-card p{font-size:.92rem;color:var(--muted)}
+
+/* ---- process ---- */
+.steps{display:flex;flex-direction:column;gap:0;position:relative;margin-top:10px}
+.step{
+  display:flex;gap:24px;align-items:flex-start;position:relative;
+  padding:0 0 38px 0;
+}
+.step-num{
+  flex-shrink:0;width:58px;height:58px;border-radius:50%;
+  background:#fff;border:3px solid var(--sage);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:var(--sage-deep);font-weight:900;font-size:.95rem;line-height:1;
+  z-index:1;
+}
+.step-num small{font-size:.5rem;letter-spacing:.1em;margin-bottom:2px;font-weight:700}
+.step:not(:last-child)::before{
+  content:"";position:absolute;left:28px;top:58px;bottom:0;width:3px;
+  background:repeating-linear-gradient(to bottom,var(--sage) 0 6px,transparent 6px 12px);
+  opacity:.5;
+}
+.step-body{
+  background:#fff;border-radius:var(--radius);padding:24px 28px;flex:1;
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.step-body h3{font-size:1.05rem;margin-bottom:6px}
+.step-body p{font-size:.92rem;color:var(--muted)}
+
+/* ---- plans ---- */
+.plans{background:var(--bg-soft)}
+.plans-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:26px}
+.plan{
+  background:#fff;border-radius:var(--radius);padding:30px 24px;
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;position:relative;
+}
+.plan.featured{border:2px solid var(--coral);box-shadow:var(--shadow)}
+.plan-badge{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--coral),var(--coral-deep));color:#fff;
+  font-size:.72rem;font-weight:700;border-radius:999px;padding:.25em 1.2em;
+  white-space:nowrap;box-shadow:0 4px 10px rgba(217,119,87,.3);
+}
+.plan-for{font-size:.78rem;color:var(--sage-deep);font-weight:700;margin-bottom:6px}
+.plan h3{font-size:1.15rem;margin-bottom:6px}
+.plan-price{color:var(--coral-deep);font-weight:900;font-size:1.25rem;margin-bottom:10px}
+.plan-price small{font-size:.75rem;color:var(--muted);font-weight:700}
+.plan-desc{font-size:.84rem;color:var(--muted);margin-bottom:16px}
+.plan ul{list-style:none;font-size:.85rem;display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.plan li{display:flex;gap:.5em;align-items:flex-start}
+.plan li::before{content:"🌿";font-size:.8rem;flex-shrink:0;margin-top:.15em}
+.plan .btn{margin-top:auto;font-size:.88rem;padding:.7em 1em;width:100%}
+.plans-note{font-size:.85rem;color:var(--muted);background:#fff;border-radius:18px;padding:20px 26px;border:1px solid var(--line)}
+.plans-pre{font-size:.85rem;color:var(--muted);margin-top:-30px;margin-bottom:40px}
+
+/* ---- safe ---- */
+.safe-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:34px}
+.safe-item{
+  background:#fff;border-radius:18px;padding:22px 24px;
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  display:flex;gap:14px;align-items:flex-start;
+}
+.safe-item::before{
+  content:"🤝";flex-shrink:0;width:40px;height:40px;border-radius:14px;
+  background:var(--sage-soft);display:flex;align-items:center;justify-content:center;
+}
+.safe-item b{display:block;font-size:.98rem;color:var(--ink-strong);margin-bottom:2px}
+.safe-item span{font-size:.88rem;color:var(--muted)}
+
+/* ---- faq ---- */
+.faq{background:var(--bg-green)}
+.faq-list{display:flex;flex-direction:column;gap:14px;max-width:820px}
+details{
+  background:#fff;border-radius:18px;border:1px solid #E3EDE4;
+  box-shadow:var(--shadow-sm);overflow:hidden;
+}
+summary{
+  cursor:pointer;list-style:none;padding:20px 24px;
+  font-weight:700;color:var(--ink-strong);
+  display:flex;gap:14px;align-items:flex-start;
+}
+summary::-webkit-details-marker{display:none}
+summary::before{
+  content:"Q";flex-shrink:0;width:32px;height:32px;border-radius:50%;
+  background:var(--sage-soft);color:var(--sage-deep);font-weight:900;
+  display:flex;align-items:center;justify-content:center;font-size:.9rem;
+}
+summary::after{
+  content:"＋";margin-left:auto;color:var(--sage-deep);font-weight:700;
+  transition:transform .2s ease;flex-shrink:0;
+}
+details[open] summary::after{transform:rotate(45deg)}
+.faq-a{
+  padding:0 24px 22px 70px;font-size:.93rem;color:var(--muted);
+}
+
+/* ---- cta / form ---- */
+.cta{
+  background:linear-gradient(160deg,#FBEFE4 0%,#FDF9F3 60%,#F1F6EF 100%);
+  position:relative;overflow:hidden;
+}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;position:relative;z-index:1}
+.cta ul{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.cta li{
+  background:#fff;border-radius:14px;padding:14px 18px;font-size:.92rem;
+  border:1px solid var(--line);display:flex;gap:.6em;align-items:center;
+  box-shadow:var(--shadow-sm);
+}
+.cta li::before{content:"🌸";font-size:.9rem}
+.form-card{
+  background:#fff;border-radius:var(--radius);padding:36px 32px;
+  box-shadow:var(--shadow);border:1px solid var(--line);
+}
+.form-card h3{font-size:1.15rem;margin-bottom:4px}
+.form-note{font-size:.78rem;color:var(--muted);margin-bottom:22px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.85rem;font-weight:700;margin-bottom:6px;color:var(--ink-strong)}
+.field input,.field select,.field textarea{
+  width:100%;border:1.5px solid var(--line);border-radius:14px;
+  padding:.75em 1em;font:inherit;font-size:.92rem;color:var(--ink);
+  background:var(--bg);transition:border-color .2s ease, background .2s ease;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--coral);background:#fff;
+}
+.field textarea{min-height:96px;resize:vertical}
+.form-card .btn{width:100%;font-size:1rem}
+
+/* ---- footer ---- */
+footer{
+  background:#4E4A44;color:#EDE7DD;padding:56px 0 40px;
+  border-radius:36px 36px 0 0;
+}
+.footer-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:flex-start}
+.footer-brand b{display:block;font-weight:900;letter-spacing:.08em;font-size:1.05rem}
+.footer-brand span{font-size:.85rem;opacity:.8}
+.footer-links{display:flex;flex-wrap:wrap;gap:22px;font-size:.88rem}
+.footer-links a{opacity:.85;border-bottom:1px dotted transparent}
+.footer-links a:hover{opacity:1;border-bottom-color:#EDE7DD}
+.copy{margin-top:34px;font-size:.75rem;opacity:.6;text-align:center}
+
+/* ---- responsive ---- */
+@media (max-width:900px){
+  .plans-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:680px){
+  section{padding:64px 0}
+  .flow,.issues-grid,.outcome-grid,.works-grid,.why-grid,.plans-grid,.safe-list,.cta-grid{grid-template-columns:1fr}
+  .hero{padding:64px 0 110px}
+  .step{gap:16px}
+  .faq-a{padding-left:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="preview-note">実装プレビュー：公開前に「料金」「数値実績」「掲載許諾」を最終確認してください。</div>
+
+<header>
+  <div class="header-in">
+    <div class="brand">
+      <b>YOSHIMI MUSUBI</b>
+      <span>CONNECTING VALUES</span>
+    </div>
+    <a class="btn btn-primary" href="#contact">無料相談</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="wrap">
+    <div class="hero-tag">医療・介護・福祉・地域事業のSNS・広報支援</div>
+    <h1>現場の価値を、<br><span class="marker">採用・参加・相談</span>に<br>つながる発信へ。</h1>
+    <p class="lead">現場理解を起点に、SNS戦略、取材・撮影、縦型動画、投稿制作、運用、分析、Web導線まで一貫して支援します。投稿数やフォロワーだけでなく、事業に必要な行動まで設計します。</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#contact">30分の無料相談で課題を整理する →</a>
+      <a class="btn btn-ghost" href="#works">支援実績を見る</a>
+    </div>
+    <p class="hero-note">オンライン対応／法人・自治体向け／まだSNSを始めていない場合も相談可能</p>
+  </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,70 L0,70 Z" fill="#FDF9F3"/></svg>
+
+<!-- FLOW -->
+<section>
+  <div class="wrap">
+    <div class="label">VALUE COMMUNICATION DESIGN</div>
+    <div class="flow">
+      <div class="flow-card">
+        <div class="flow-num">01</div>
+        <h3>現場を理解する</h3>
+        <p>課題・強み・関係者・承認条件を整理</p>
+      </div>
+      <div class="flow-card">
+        <div class="flow-num">02</div>
+        <h3>伝わる形に変える</h3>
+        <p>言葉・写真・動画・媒体を設計</p>
+      </div>
+      <div class="flow-card">
+        <div class="flow-num">03</div>
+        <h3>行動につなげる</h3>
+        <p>応募・参加・相談・地域接点へ</p>
+      </div>
+    </div>
+    <div class="flow-media">SNS / VIDEO / WEB / PRINT</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="label">YOSHIMI MUSUBI</div>
+    <div class="stats-grid">
+      <div class="stat"><b>2022年から</b><span>SNS運用支援を開始</span></div>
+      <div class="stat"><b>現場理解を起点</b><span>医療・介護・福祉の前提を共有</span></div>
+      <div class="stat"><b>自治体・地域連携</b><span>公共性のある広報プロジェクト</span></div>
+      <div class="stat"><b>媒体を横断</b><span>SNS・動画・Web・紙を一体設計</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ISSUES -->
+<section>
+  <div class="wrap">
+    <div class="label">COMMON ISSUES</div>
+    <h2 class="sec-title">「更新できない」ことより、<br>発信が事業につながらないことが課題です。</h2>
+    <p class="sec-lead">担当者の努力や現場の価値を否定せず、目的・素材・承認・制作・計測を仕組みに変えます。</p>
+    <div class="issues-grid">
+      <div class="issue">通常業務と兼務で、企画と投稿が止まりやすい。</div>
+      <div class="issue">行事報告が中心になり、採用や問い合わせへつながらない。</div>
+      <div class="issue">利用者・職員の写真や医療・福祉表現の確認が不安。</div>
+      <div class="issue">外注先に現場理解がなく、確認・修正の負担が増える。</div>
+      <div class="issue">フォロワー以外の成果指標が決まっていない。</div>
+      <div class="issue">SNSと採用ページ・問い合わせ導線が分断されている。</div>
+    </div>
+    <div class="issues-close">ヨシミムスビはSNSを「投稿作業」ではなく、採用・利用促進・地域連携を支える広報導線として設計します。</div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="outcomes">
+  <div class="wrap">
+    <div class="label">BUSINESS OUTCOMES</div>
+    <h2 class="sec-title">発信の目的から、支援内容とKPIを組み立てます。</h2>
+    <div class="outcome-grid">
+      <div class="outcome">
+        <span class="chip">01</span>
+        <h3>採用広報</h3>
+        <p>仕事、職員、研修、組織文化を伝え、施設見学・応募・採用ページへの遷移を増やします。</p>
+      </div>
+      <div class="outcome">
+        <span class="chip">02</span>
+        <h3>利用・参加促進</h3>
+        <p>サービスの仕組みと参加方法を整理し、問い合わせ・登録・説明会参加へつなげます。</p>
+      </div>
+      <div class="outcome">
+        <span class="chip">03</span>
+        <h3>地域の信頼形成</h3>
+        <p>日々の取り組みを家族、地域住民、関係機関へ伝え、継続的な接点をつくります。</p>
+      </div>
+      <div class="outcome">
+        <span class="chip">04</span>
+        <h3>運用の仕組み化</h3>
+        <p>企画、素材回収、承認、投稿、分析を定型化し、担当者の負担と属人化を減らします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works">
+  <div class="wrap">
+    <div class="label">SELECTED WORKS</div>
+    <h2 class="sec-title">公開実績を、課題・役割・活用先まで説明します。</h2>
+    <p class="sec-lead">自治体・介護福祉領域を優先し、「何を作ったか」だけでなく、「何を伝え、どこで使われたか」を示します。</p>
+    <div class="works-grid">
+      <div class="work">
+        <div class="work-head">自治体連携・地域広報</div>
+        <div class="work-body">
+          <h3>熊本市 × プラスロボ「スケッター」地域広報支援</h3>
+          <p>介護人材確保を目的とした連携事業で、地域住民・福祉事業所へ仕組みと参加方法を届ける広報を支援。自治体媒体、公式LINE、SNS、説明会など複数接点を前提に情報を整理しました。</p>
+          <div class="tags"><span class="tag">地域連携</span><span class="tag">広報設計</span><span class="tag">PR動画</span><span class="tag">SNS活用</span></div>
+          <a class="work-link" href="#">実績の詳細を見る ↗</a>
+        </div>
+      </div>
+      <div class="work">
+        <div class="work-head">縦型動画・公式SNS</div>
+        <div class="work-body">
+          <h3>福岡市スケッター 公式SNS向け縦型動画</h3>
+          <p>スマートフォンでの短時間視聴を前提に、参加しやすさが直感的に伝わる構成へ。福祉を身近な地域参加として届けました。</p>
+          <div class="tags"><span class="tag">縦型動画</span><span class="tag">短尺設計</span><span class="tag">参加促進</span></div>
+          <a class="work-link" href="#">実績の詳細を見る ↗</a>
+        </div>
+      </div>
+      <div class="work">
+        <div class="work-head">広告動画・コピー設計</div>
+        <div class="work-body">
+          <h3>北九州市 スケッター広告</h3>
+          <p>「介護施設でのボランティアは難しそう」という不安をほどき、資格や経験がなくても関われる地域の支え合いとして表現しました。</p>
+          <div class="tags"><span class="tag">広告動画</span><span class="tag">コピー</span><span class="tag">認知拡大</span></div>
+          <a class="work-link" href="#">実績の詳細を見る ↗</a>
+        </div>
+      </div>
+      <div class="work">
+        <div class="work-head">地域周知・紙媒体</div>
+        <div class="work-body">
+          <h3>熊本県山鹿市 スケッター周知チラシ</h3>
+          <p>30分から、資格・経験なしでも参加できることを視認性高く整理。SNS外の地域接点まで含めた事例です。</p>
+          <a class="work-link" href="#">実績の詳細を見る ↗</a>
+        </div>
+      </div>
+      <div class="work">
+        <div class="work-head">地域PR動画</div>
+        <div class="work-body">
+          <h3>熊本市「スケッター」地域連携PR動画</h3>
+          <p>介護現場、利用者、スタッフ、市民の協働を組み合わせ、地域に広がる意義を公共性のある構成で伝えました。</p>
+          <a class="work-link" href="#">実績の詳細を見る ↗</a>
+        </div>
+      </div>
+      <div class="work">
+        <div class="work-head">Web・動画連携</div>
+        <div class="work-body">
+          <h3>宮崎牛 PR LP・動画</h3>
+          <p>ブランド理解から購入検討までをWebと動画で一体設計。SNSの受け皿まで含む横断制作力を示す補足実績です。</p>
+          <a class="work-link" href="#">実績の詳細を見る ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="works-note">
+      <b>公開前の実績ルール</b>
+      「累計PV」「最大インプレッション」「問い合わせ増加率」などの数値は、対象アカウント、期間、担当範囲、広告費、計測画面、掲載許諾が確認できたものだけ追加します。確認前の強い数字を無理に載せない方が、法人営業では信頼を守れます。
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why">
+  <div class="wrap">
+    <div class="label">WHY YOSHIMI MUSUBI</div>
+    <h2 class="sec-title">SNSの知識だけでなく、現場・制作・導線を一体で扱います。</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🏥</div>
+        <div>
+          <small>01 / FIELD</small>
+          <h3>現場理解</h3>
+          <p>忙しさ、専門用語、撮影、利用者・職員への配慮、承認の難しさを前提に企画します。</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💬</div>
+        <div>
+          <small>02 / TRANSLATION</small>
+          <h3>翻訳力</h3>
+          <p>専門性を薄めず、求職者、家族、地域住民へ伝わる言葉・写真・動画に変換します。</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🎬</div>
+        <div>
+          <small>03 / CREATIVE</small>
+          <h3>一貫制作</h3>
+          <p>SNS、縦型動画、PR映像、Web・LP、チラシ、デジタルサイネージまで横断できます。</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🌱</div>
+        <div>
+          <small>04 / IMPROVEMENT</small>
+          <h3>実装と改善</h3>
+          <p>企画書で終わらず、制作、投稿、計測、振り返りを実行し、90日単位で改善します。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section>
+  <div class="wrap">
+    <div class="label">PROCESS</div>
+    <h2 class="sec-title">相談から運用改善までの進め方</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num"><small>STEP</small>01</div>
+        <div class="step-body">
+          <h3>無料相談・現状整理</h3>
+          <p>事業目的、現在の媒体、社内体制、素材、予算、開始希望時期を確認し、優先課題を3点に整理します。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num"><small>STEP</small>02</div>
+        <div class="step-body">
+          <h3>診断・戦略設計</h3>
+          <p>対象者、媒体、コンテンツ柱、KPI、プロフィール・Web導線、承認フローを90日計画にします。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num"><small>STEP</small>03</div>
+        <div class="step-body">
+          <h3>取材・撮影・制作</h3>
+          <p>現場負担を抑えた素材収集を行い、投稿、画像、短尺動画、必要に応じてWeb・紙媒体を制作します。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num"><small>STEP</small>04</div>
+        <div class="step-body">
+          <h3>確認・投稿・運用</h3>
+          <p>施設・法人の確認後に投稿。コメント・DM・医療相談などの対応範囲は契約時に明確化します。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num"><small>STEP</small>05</div>
+        <div class="step-body">
+          <h3>分析・改善</h3>
+          <p>閲覧数だけでなく、プロフィール閲覧、Web遷移、問い合わせ、応募・参加など事業成果に近い指標を確認します。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="plans">
+  <div class="wrap">
+    <div class="label">SERVICE PLANS</div>
+    <h2 class="sec-title">社内体制と目的に合わせた4つの支援形態</h2>
+    <p class="sec-lead plans-pre">以下は既存資料を基にした参考価格です。公開前に工数・粗利・支援上限を確定します。</p>
+    <div class="plans-grid">
+      <div class="plan">
+        <div class="plan-for">まず設計したい</div>
+        <h3>設計・伴走</h3>
+        <div class="plan-price">15万円〜<small>／月</small></div>
+        <p class="plan-desc">社内担当者が運用し、戦略と改善を外部支援してほしい法人向け。</p>
+        <ul>
+          <li>現状診断・KPI設計</li>
+          <li>90日計画・企画表</li>
+          <li>月次会議</li>
+          <li>原稿レビュー</li>
+          <li>月次分析</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">このプランで相談</a>
+      </div>
+      <div class="plan">
+        <div class="plan-for">制作を任せたい</div>
+        <h3>運用ライト</h3>
+        <div class="plan-price">20万円〜<small>／月</small></div>
+        <p class="plan-desc">素材提供は可能だが、企画・制作・投稿をまとめて依頼したい法人向け。</p>
+        <ul>
+          <li>1媒体</li>
+          <li>月8〜10本目安</li>
+          <li>画像・動画編集</li>
+          <li>投稿管理</li>
+          <li>月次レポート</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">このプランで相談</a>
+      </div>
+      <div class="plan featured">
+        <div class="plan-badge">推奨：継続改善したい</div>
+        <div class="plan-for">継続して強化したい</div>
+        <h3>運用スタンダード</h3>
+        <div class="plan-price">25万円〜<small>／月</small></div>
+        <p class="plan-desc">採用・利用促進を継続して強化し、撮影から導線改善まで進めたい法人向け。</p>
+        <ul>
+          <li>1〜2媒体</li>
+          <li>月10〜13本目安</li>
+          <li>月1回撮影</li>
+          <li>短尺動画</li>
+          <li>プロフィール・導線改善</li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">このプランで相談</a>
+      </div>
+      <div class="plan">
+        <div class="plan-for">複数媒体を統合</div>
+        <h3>広報統合</h3>
+        <div class="plan-price">35万円〜<small>／月</small></div>
+        <p class="plan-desc">SNS、Web、LINE、広告、紙媒体を横断する法人・自治体向け。</p>
+        <ul>
+          <li>月15〜20本目安</li>
+          <li>撮影・動画</li>
+          <li>Web／LP連携</li>
+          <li>広告・紙媒体連携</li>
+          <li>関係者調整・月次報告</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">このプランで相談</a>
+      </div>
+    </div>
+    <p class="plans-note">初期設計費10万円を想定。広告費、出演者、交通費、遠方撮影、Web改修等は別途。契約期間・投稿本数・修正回数・DM対応範囲は見積書と契約書で明記します。</p>
+  </div>
+</section>
+
+<!-- SAFE -->
+<section>
+  <div class="wrap">
+    <div class="label">SAFE OPERATION</div>
+    <h2 class="sec-title">医療・福祉領域の確認フローも、運用設計に含めます。</h2>
+    <p class="sec-lead">発信を止めないために、投稿前の判断を個人任せにせず、同意・表現・著作権・緊急対応をルール化します。</p>
+    <div class="safe-list">
+      <div class="safe-item"><div><b>投稿承認フロー</b><span>担当者・管理者・必要な専門確認の順序を定義。</span></div></div>
+      <div class="safe-item"><div><b>写真・動画の同意管理</b><span>利用者、職員、撮影場所、掲載期間を記録。</span></div></div>
+      <div class="safe-item"><div><b>医療・福祉表現の確認</b><span>誇大・断定・比較表現を避け、必要なガイドラインを踏まえる。</span></div></div>
+      <div class="safe-item"><div><b>著作権・音源・素材管理</b><span>利用範囲とライセンスを確認。</span></div></div>
+      <div class="safe-item"><div><b>コメント・DM・緊急対応</b><span>医療相談、個人情報、苦情、炎上時の連絡先と対応時間を決める。</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap">
+    <div class="label">FAQ</div>
+    <h2 class="sec-title">よくある質問</h2>
+    <div class="faq-list">
+      <details>
+        <summary>SNSをまだ開設していなくても相談できますか。</summary>
+        <div class="faq-a">可能です。目的と対象者を整理し、媒体選定、アカウント設計、プロフィール、運用ルール、90日計画から支援します。</div>
+      </details>
+      <details>
+        <summary>医療・介護・福祉以外の業種にも対応できますか。</summary>
+        <div class="faq-a">対応可能です。ただし本ページでは、ヨシミムスビの強みが最も生きる医療・介護・福祉・地域事業を主対象としています。IP・エンタメ、商品PR等は内容に応じて別途整理します。</div>
+      </details>
+      <details>
+        <summary>撮影に職員の時間を多く取られませんか。</summary>
+        <div class="faq-a">事前に撮影表と必要素材を共有し、半日・1日でまとめて収録するなど、現場負担を抑える設計を行います。オンライン取材や既存素材の活用も可能です。</div>
+      </details>
+      <details>
+        <summary>成果はどのように測りますか。</summary>
+        <div class="faq-a">目的に応じて、プロフィールアクセス、Web遷移、問い合わせ、見学、応募、登録、参加などを設定します。フォロワー数・表示回数は補助指標として扱います。</div>
+      </details>
+      <details>
+        <summary>投稿の確認や修正はどのように進めますか。</summary>
+        <div class="faq-a">企画表と原稿を共有し、決めた担当者・期限・修正回数で承認します。公開直前の確認集中を避けるため、月単位で先行制作します。</div>
+      </details>
+      <details>
+        <summary>契約期間はどのくらいですか。</summary>
+        <div class="faq-a">運用支援は原則6か月を想定しています。設計・伴走のみの場合は、3か月の初期設計プランも検討します。最終条件は支援範囲と合わせて契約前に提示します。</div>
+      </details>
+      <details>
+        <summary>コメントやDMの返信も依頼できますか。</summary>
+        <div class="faq-a">範囲を定めて対応できます。医療相談、個人情報、苦情、緊急連絡に該当する場合は、事前に決めた担当者へエスカレーションします。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="cta-grid">
+      <div>
+        <div class="label">FREE CONSULTATION</div>
+        <h2 class="sec-title">30分の無料相談で、発信の優先順位を整理します。</h2>
+        <p>現在のSNS、採用・利用・地域広報の課題、社内体制を確認し、最初に改善すべき3項目を整理します。</p>
+        <ul>
+          <li>現在のアカウント簡易診断</li>
+          <li>目的と対象者の整理</li>
+          <li>優先施策3点の提示</li>
+          <li>適切な支援範囲と概算の説明</li>
+        </ul>
+      </div>
+      <div class="form-card">
+        <h3>SNS・広報相談</h3>
+        <p class="form-note">フォーム表示例（この試作版からは送信されません）</p>
+        <div class="field">
+          <label for="org">法人・施設・団体名</label>
+          <input id="org" type="text" placeholder="例：社会福祉法人〇〇会">
+        </div>
+        <div class="field">
+          <label for="name">担当者名</label>
+          <input id="name" type="text" placeholder="例：山田 花子">
+        </div>
+        <div class="field">
+          <label for="email">メールアドレス</label>
+          <input id="email" type="email" placeholder="例：info@example.jp">
+        </div>
+        <div class="field">
+          <label for="purpose">相談目的</label>
+          <select id="purpose">
+            <option>選択してください</option>
+            <option>採用広報</option>
+            <option>利用・参加促進</option>
+            <option>地域広報</option>
+            <option>運用内製化</option>
+            <option>その他</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="issue">現在の課題</label>
+          <textarea id="issue" placeholder="現在お困りのことをお気軽にご記入ください"></textarea>
+        </div>
+        <button class="btn btn-primary" type="button">無料相談の入力内容を確認する</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <b>YOSHIMI MUSUBI</b>
+        <span>株式会社ヨシミムスビ<br>医療・介護・福祉・地域事業のSNS・広報支援</span>
+      </div>
+      <nav class="footer-links">
+        <a href="#">公式サイト</a>
+        <a href="#works">実績</a>
+        <a href="#contact">お問い合わせ</a>
+        <a href="#">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <p class="copy">© YOSHIMI MUSUBI Inc.</p>
+  </div>
+</footer>
+
+</body>
+</html>

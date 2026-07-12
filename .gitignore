@@ -1,0 +1,4 @@
+.agents/inbox/*/*.txt
+.agents/inbox/*/archive/
+.env
+__pycache__/
